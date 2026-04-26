@@ -1,12 +1,11 @@
 # Chatbot de Atendimento ao Cidadão
 
-Chatbot em Java que consome APIs de IA para responder dúvidas sobre serviços públicos da cidade de Arcoverde-PE, com busca em tempo real.
-
-> **Versão 1.1** - Com RAG (Retrieval Augmented Generation)
+Chatbot inteligente para atendimento ao cidadão, utilizando IA com RAG para fornecer respostas atualizadas em tempo real.
+> **Versão 1.2** - Com Interface Gráfica (GUI)
 
 ## Sobre o Projeto
 
-Este projeto foi desenvolvido como atividade de extensão para aprender a consumir APIs JSON utilizando **Java puro com HttpClient**, antes de avançar para frameworks como Spring Boot. O chatbot integra-se com:
+Projeto desenvolvido para demonstrar integração com APIs de IA e construção de chatbot com RAG. Aprendendo a consumir APIs JSON utilizando **Java puro com HttpClient**, antes de avançar para frameworks como Spring Boot. O chatbot integra-se com:
 
 - **Google Gemini API** para processamento de linguagem natural
 - **Serper API** para busca em tempo real (RAG)
@@ -28,9 +27,16 @@ O sistema utiliza **RAG (Retrieval Augmented Generation)** para obter informaç�
 | Java 25 | Linguagem de programação (HttpClient nativo) |
 | Google Gemini API 2.5 Flash | Motor de IA para processamento de linguagem natural |
 | Serper API | Busca em tempo real (RAG) |
+| Swing | Interface gráfica nativa Java |
 | Gson | Biblioteca para parsing JSON |
 | Maven | Gerenciador de dependências (opcional) |
 
+
+##  Impacto
+
+- Automatiza o acesso a informações públicas
+- Reduz necessidade de atendimento manual
+- Demonstra aplicação prática de IA em serviços reais
 ## Pré-requisitos
 
 - Java 25 instalado
@@ -145,7 +151,8 @@ chatbot/
 ├── config.properties.example # Modelo de configuração
 ├── pom.xml                 # Maven (opcional)
 ├── src/main/java/chatbot/
-│   ├── Main.java              # Ponto de entrada
+│   ├── Main.java              # Ponto de entrada CLI
+│   ├── ChatGui.java          # Ponto de entrada GUI
 │   ├── api/
 │   │   ├── GeminiClient.java  # Cliente HTTP do Gemini
 │   │   ├── SerperClient.java # Cliente HTTP de busca (RAG)
@@ -158,20 +165,47 @@ chatbot/
 │   │   └── SearchResponse.java # Modelo para resposta de busca
 │   ├── service/
 │   │   └── ChatService.java  # Lógica de negócio + RAG
-│   └── storage/
-│       └── FileStorage.java  # Persistência JSON
+│   ├── storage/
+│   │   └── FileStorage.java  # Persistência JSON
+│   └── ui/
+│       └── ChatFrame.java   # Interface Gráfica Swing
 ├── lib/                    # Bibliotecas externas
 ├── data/                    # Histórico de conversas
 └── target/classes/        # Arquivos compilados
 ```
 
-## Limitações da Versão 1.1
+## Como Executar
 
-- Interface apenas via linha de comando
+### Interface de Linha de Comando (CLI)
+```bash
+java -cp "target/classes;lib/gson-2.10.1.jar" chatbot.Main
+```
+
+### Interface Gráfica (GUI)
+```bash
+java -cp "target/classes;lib/gson-2.10.1.jar" chatbot.ChatGui
+```
+
+### Via IntelliJ
+1. Run > Run Configurations
+2. + > Application
+3. Para CLI: chatbot.Main
+   Para GUI: chatbot.ChatGui
+4. Run
+
+## Limitações da Versão 1.2
+
 - API Keys gratuitas com limite de uso
 - Persistência local simples (arquivo JSON)
 - Sem tratamento avançado de erros
 - Sem testes automatizados
+
+## Resultados Esperados
+
+- [x] Interface de linha de comando (CLI)
+- [x] Interface gráfica (GUI)
+- [x] Integração com IA (Gemini)
+- [x] Busca em tempo real (RAG)
 
 ## Licença
 
