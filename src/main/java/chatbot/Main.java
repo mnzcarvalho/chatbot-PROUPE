@@ -8,8 +8,8 @@ import java.util.Properties;
 import java.util.Scanner;
 
 public class Main {
-    private static final String CONFIG_PATH = "chatbot/config.properties";
-    private static final String DATA_PATH = "chatbot/data/conversation.json";
+    private static final String CONFIG_PATH = "config.properties";
+    private static final String DATA_PATH = "data/conversation.json";
 
     public static void main(String[] args) {
         System.out.println("===========================================");
